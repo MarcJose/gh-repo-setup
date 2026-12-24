@@ -63,7 +63,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - run: pacman -Syu --noconfirm --needed git python-build python-hatchling
+      - run: pacman -Syu --noconfirm --needed diffutils git python-build python-hatchling
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
