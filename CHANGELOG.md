@@ -2,7 +2,7 @@
 
 All notable changes to github-init. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-24
 
 The first release. github-init sets up GitHub repositories for GitHub flow or Git flow, and checks
 them.
