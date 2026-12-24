@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 from .access import plan_environments, plan_labels, plan_teams, plan_topics
 from .config import Config
 from .errors import GithubInitError
-from .features import plan_features
+from .features import manual_features, plan_features
 from .files import Files, templates
 from .github import ApiError, GitHub
 from .items import Item, ManualStep, Target, differences, load_catalog
@@ -105,7 +105,7 @@ def plan_settings(target: Target, will_be_protected: bool) -> list[Item]:
 def check_skipped(config: Config) -> None:
     """Refuse names that skip nothing, as a typing mistake would go unnoticed."""
     names = {*AREAS, *templates(), "LICENSE", "Topics",
-             *(entry["name"] for entry in load_catalog("features")["feature"])}
+             *(entry["name"] for kind in ("feature", "manual") for entry in load_catalog("features")[kind])}
     names.update(entry["name"] for entry in load_catalog("settings")["setting"])
     for kind in ("ruleset", "label", "environment"):
         names.update(f"{kind.capitalize()} {entry['name']}" for entry in load_catalog(f"{kind}s")[kind])
@@ -140,7 +140,8 @@ def plan_target(target: Target) -> Plan:
         items += board.plan()
 
     def manual_steps(planned: bool) -> list[ManualStep]:
-        return files.manual_steps(planned) + (board.manual_steps(planned) if board else [])
+        security = manual_features(target, skip) if "security" not in skip else []
+        return files.manual_steps(planned) + security + (board.manual_steps(planned) if board else [])
 
     return Plan(items, manual_steps)
 

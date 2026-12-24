@@ -5,7 +5,7 @@
 import time
 
 from .github import ApiError
-from .items import Item, Target, differences, load_catalog
+from .items import Item, ManualStep, Target, differences, load_catalog
 
 
 def read(target: Target, feature: dict) -> dict | None:
@@ -63,3 +63,13 @@ def plan_features(target: Target) -> list[Item]:
             continue
         items.append(Item(feature["name"], detail, apply if detail else None))
     return items
+
+
+def manual_features(target: Target, skip: set[str]) -> list[ManualStep]:
+    """What the API does not offer. Whether it is done is unknown, so it is named until it is skipped."""
+    config = target.config
+    return [
+        ManualStep(step["title"], f"https://{config.host}/{config.repository}/{step['path']}",
+                   (*step["clicks"], f"GitHub does not tell whether it is done. Afterwards, skip '{step['name']}'."))
+        for step in load_catalog("features")["manual"] if step["name"] not in skip
+    ]

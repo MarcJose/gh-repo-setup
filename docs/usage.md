@@ -47,6 +47,12 @@ By default, the wiki is off, and the Projects tab as well, unless you create a p
 browser need a sign-off, and workflows from forks of others wait for your approval. Discussions,
 topics, the homepage and the retention of logs stay as they are unless the configuration has them.
 
+### Malware alerts
+
+The API can neither turn on the malware alerts of Dependabot nor tell whether they are on. The end of
+the output has the link to do it by hand. Once it is done, `--skip 'Dependabot malware alerts'` or an
+entry in the configuration file ends the reminder.
+
 ### Signed commits
 
 The protected branches take signed commits only. A pull request with an unsigned commit cannot be

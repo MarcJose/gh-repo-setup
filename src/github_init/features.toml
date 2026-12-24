@@ -11,11 +11,23 @@
 #   verify      false if the change takes effect only later
 #   keep        lists of which existing entries stay
 #   visibility  only for these, e.g. ["public"]
+#
+# A [[manual]] is for what the API can neither read nor change. It is named at the end of the output:
+#
+#   title       what to do
+#   path        the page, below OWNER/REPO
+#   clicks      what to do there
 
 [[feature]]
 name = "Dependabot alerts"
 path = "vulnerability-alerts"
 method = "PUT"
+
+[[manual]]
+name = "Dependabot malware alerts"
+title = "Turn on the malware alerts of Dependabot, if they are off"
+path = "settings/security_analysis"
+clicks = ["Under Dependabot, turn on Malware alerts."]
 
 [[feature]]
 name = "Dependabot security updates"

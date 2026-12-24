@@ -7,3 +7,4 @@ description = "Set up and check GitHub repositories for GitHub flow or Git flow"
 flow = "github-flow"
 topics = ["cli", "git-flow", "github", "github-api", "github-flow", "python", "repository-management"]
 reviewers = ["MarcJose"]
+skip = ["Dependabot malware alerts"] # turned on by hand, as the API cannot

@@ -239,6 +239,12 @@ class RepositoryTest(unittest.TestCase):
             self.assertEqual(run_cli(fake, "--create", "private", *options)[0], 1)
             self.assertEqual(fake.writes, [])
 
+    def test_what_the_api_does_not_offer_is_named_until_it_is_skipped(self):
+        link = "https://github.com/acme/demo/settings/security_analysis"
+        self.assertIn(link, run_cli(FakeGitHub())[1])
+        for skip in ("Dependabot malware alerts", "security"):
+            self.assertNotIn(link, run_cli(FakeGitHub(), "--skip", skip)[1])
+
     def test_files_come_through_a_pull_request(self):
         fake = FakeGitHub(tree=("docs/Contributing.rst", ".github/ISSUE_TEMPLATE/own.md", "renovate.json", "LICENSE"))
         code, out = run_cli(fake, "--license", "mit")
