@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Security features and rules for GitHub Actions, which have addresses of their own in the API.
+#
+#   path        below repos/OWNER/REPO, empty for the repository itself
+#   want        what reading the path has to give; without it, the path only has to exist
+#   option      like want, with the name of an option; only if the configuration has it
+#   method      how to write it
+#   send        what to send, `want` by default
+#   verify      false if the change takes effect only later
+#   keep        lists of which existing entries stay
+#   visibility  only for these, e.g. ["public"]
+
+[[feature]]
+name = "Dependabot alerts"
+path = "vulnerability-alerts"
+method = "PUT"
+
+[[feature]]
+name = "Dependabot security updates"
+path = "automated-security-fixes"
+method = "PUT"
+want = { enabled = true }
+send = {}
+
+[[feature]]
+name = "Immutable releases"
+path = "immutable-releases"
+method = "PUT"
+want = { enabled = true }
+send = {}
+
+# Free for public repositories, licensed for others.
+[[feature]]
+name = "Secret scanning and push protection"
+path = ""
+method = "PATCH"
+visibility = ["public"]
+want.security_and_analysis = { secret_scanning = { status = "enabled" }, secret_scanning_push_protection = { status = "enabled" } }
+
+[[feature]]
+name = "Code scanning"
+path = "code-scanning/default-setup"
+method = "PATCH"
+visibility = ["public"]
+want = { state = "configured" }
+verify = false
+
+[[feature]]
+name = "Private vulnerability reporting"
+path = "private-vulnerability-reporting"
+method = "PUT"
+visibility = ["public"]
+want = { enabled = true }
+send = {}
+
+[[feature]]
+name = "Actions: selected ones only, pinned to a commit"
+path = "actions/permissions"
+method = "PUT"
+want = { enabled = true, allowed_actions = "selected", sha_pinning_required = true }
+
+[[feature]]
+name = "Actions: from GitHub and verified creators"
+path = "actions/permissions/selected-actions"
+method = "PUT"
+want = { github_owned_allowed = true, verified_allowed = true }
+keep = ["patterns_allowed"]
+
+[[feature]]
+name = "Actions: approve all runs from forks of others"
+path = "actions/permissions/fork-pr-contributor-approval"
+method = "PUT"
+visibility = ["public"]
+want = { approval_policy = "all_external_contributors" }
+
+[[feature]]
+name = "Actions: retention of logs and artifacts"
+path = "actions/permissions/artifact-and-log-retention"
+method = "PUT"
+option = { days = "retention_days" }
+
+[[feature]]
+name = "Actions: token reads only and approves nothing"
+path = "actions/permissions/workflow"
+method = "PUT"
+want = { default_workflow_permissions = "read", can_approve_pull_request_reviews = false }

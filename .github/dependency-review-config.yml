@@ -1,0 +1,17 @@
+# Policy of .github/workflows/dependency-review.yml. github-init is under the MIT licence and has
+# no dependencies. If one ever comes in, only a permissive licence passes.
+fail-on-severity: moderate
+fail-on-scopes:
+  - runtime
+license-check: true
+allow-licenses:
+  - MIT
+  - MIT-0
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - 0BSD
+  - Zlib
+  - CC0-1.0
+  - PSF-2.0

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  # Other branches are checked through their pull requests, which would otherwise run every
+  # job twice.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions: {}
+
+# A newer push to the same branch makes the running checks pointless.
+concurrency:
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The Python version, on each system it is for, with the oldest and the newest Python.
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tests/check.py --tests
+      # The package has its TOML files and starts.
+      - run: python -m pip install .
+      - run: github-init --help
+
+  # The lints, the license headers and the documentation, with the tools of Arch Linux.
+  texts:
+    runs-on: ubuntu-latest
+    container: archlinux:base-20261213.0.638843@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - run: pacman -Syu --noconfirm --needed git git-cliff python ruff vale reuse
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The checkout belongs to another user than the container's root, and REUSE asks git.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: tests/check.py --texts
+
+  # The files of a release, built twice in different directories, have to be the same bytes.
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-20261213.0.638843@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - run: pacman -Syu --noconfirm --needed git python-build python-hatchling
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: tools/dist.sh first
+      - run: cp -R . ../copy && ../copy/tools/dist.sh second
+      - run: |
+          sha256sum first/* second/*
+          diff -r first second

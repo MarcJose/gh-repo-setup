@@ -1,0 +1,6 @@
+# Policy of .github/workflows/dependency-review.yml: vulnerabilities from moderate on block a pull
+# request. To allow certain licenses only, add for example:
+#   allow-licenses: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC]
+fail-on-severity: moderate
+fail-on-scopes:
+  - runtime

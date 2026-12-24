@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# The settings of this repository, which github-init sets up itself: github-init --check
+repository = "MarcJose/github-init"
+description = "Set up and check GitHub repositories for GitHub flow or Git flow"
+flow = "github-flow"
+topics = ["cli", "git-flow", "github", "github-api", "github-flow", "python", "repository-management"]
+reviewers = ["MarcJose"]
