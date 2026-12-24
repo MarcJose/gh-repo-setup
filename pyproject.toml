@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gh-repo-setup"
+dynamic = ["version"]
+description = "Set up and check GitHub repositories for GitHub flow or Git flow"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+# Blocks an accidental upload to PyPI until the first release is ready.
+classifiers = ["Private :: Do Not Upload"]
+
+[project.scripts]
+gh-repo-setup = "gh_repo_setup.cli:main"
+
+[tool.hatch.version]
+path = "src/gh_repo_setup/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/docs", "/tests/check.py", "/tests/python", "/README.md", "/CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gh_repo_setup"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+# subprocess runs gh and the checks only, never a shell; tests use assert methods.
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fetches fixed https addresses of Docker Hub and ghcr.io.
+"tools/update-pins.py" = ["S310"]
+# Scripts of their own, which use assert.
+"tests/*_test.py" = ["S101"]

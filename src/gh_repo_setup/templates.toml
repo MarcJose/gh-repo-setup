@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Every file in templates/ goes into the repository under the same path. Only what is special
+# about a file is here:
+#
+#   when      only if this option of the configuration is on
+#   checks    names of the jobs, which become required checks; a workflow whose checks are all
+#             required already is not added
+#   with      only together with this other file
+#   folder    a file that exists in this folder takes its place
+#   instead   an existing file with one of these names, in any folder that GitHub looks at,
+#             takes its place; the extension and upper case do not matter
+#
+# In the files, {{NAME}} is replaced. Lines between "#@if FLAG" and "#@end" stay only with that
+# flag: GIT_FLOW, GITHUB_FLOW, RELEASES, NO_RELEASES, LICENSE, PUBLIC, PRIVATE,
+# SIGNED, MERGE_COMMITS. Those between "#@each ECOSYSTEM"
+# and "#@end" repeat for each ecosystem of Dependabot.
+
+[files."README.md"]
+instead = ["readme"]
+
+[files."CONTRIBUTING.md"]
+instead = ["contributing"]
+
+[files."SECURITY.md"]
+instead = ["security"]
+
+[files."CODE_OF_CONDUCT.md"]
+instead = ["code_of_conduct"]
+
+[files."CHANGELOG.md"]
+instead = ["changelog", "changes", "history", "news"]
+when = "releases"
+
+[files."LICENSE"]
+instead = ["license", "licence", "copying", "unlicense"]
+
+[files.".github/pull_request_template.md"]
+instead = ["pull_request_template"]
+
+[files.".github/workflows/release.yml"]
+when = "releases"
+
+[files.".github/workflows/pr-lint.yml"]
+checks = ["pr-lint"]
+
+[files.".github/workflows/workflow-lint.yml"]
+checks = ["actionlint", "zizmor"]
+
+[files.".github/workflows/dependency-review.yml"]
+checks = ["dependency-review"]
+
+[files.".github/scripts/pr-lint.sh"]
+with = ".github/workflows/pr-lint.yml"
+
+[files.".github/dependency-review-config.yml"]
+with = ".github/workflows/dependency-review.yml"
+
+[files.".github/dependabot.yml"]
+instead = ["dependabot", "renovate", ".renovaterc"]
+
+[files."AGENTS.md"]
+instead = ["agents", "claude"]
+
+[files.".github/ISSUE_TEMPLATE/bug.yml"]
+folder = ".github/ISSUE_TEMPLATE/"
+
+[files.".github/ISSUE_TEMPLATE/idea.yml"]
+folder = ".github/ISSUE_TEMPLATE/"
+
+[files.".github/ISSUE_TEMPLATE/config.yml"]
+folder = ".github/ISSUE_TEMPLATE/"
+
+# Dependabot looks after these besides the workflows, if one of the files is there.
+[ecosystems]
+bundler = ["Gemfile"]
+cargo = ["Cargo.toml"]
+composer = ["composer.json"]
+docker = ["Dockerfile"]
+gomod = ["go.mod"]
+gradle = ["build.gradle", "build.gradle.kts"]
+maven = ["pom.xml"]
+npm = ["package.json"]
+pip = ["pyproject.toml", "requirements.txt"]

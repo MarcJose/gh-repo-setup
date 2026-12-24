@@ -1,0 +1,17 @@
+gh-repo-setup
+gh
+GitHub
+Kanban
+Scrum
+TOML
+API
+CLI
+CI
+README
+SPDX
+MIT
+Python
+url
+urls
+unittest
+Sigstore

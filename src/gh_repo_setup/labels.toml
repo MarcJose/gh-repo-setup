@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Labels that gh-repo-setup adds if they are missing. Existing ones stay as they are.
+# The issue forms use the first two.
+
+[[label]]
+name = "bug"
+color = "d73a4a"
+description = "Something does not work as it should"
+
+[[label]]
+name = "enhancement"
+color = "a2eeef"
+description = "Something that could be added or done better"
+
+[[label]]
+name = "breaking-change"
+color = "b60205"
+description = "Incompatible change, which needs a new major version"
+
+[[label]]
+name = "security"
+color = "ee0701"
+description = "Relevant for security"

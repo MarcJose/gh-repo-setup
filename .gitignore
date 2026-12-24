@@ -1,0 +1,38 @@
+# --- Secrets and credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+credentials*.json
+secrets.*
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# --- Logs / build output ---
+*.log
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+
+# The grammars of Vale 3.27 and later, which vale sync downloads
+/.vale/styles/config/grammars/
+/.vale/styles/.vale-config/

@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# GitHub Projects that gh-repo-setup can create: one [boards.NAME] per board type.
+#
+# To add a board type, add a [boards.NAME] block. It lists fields defined below and
+# its views. The first view replaces the "View 1" that GitHub creates.
+#   layout   TABLE, BOARD or ROADMAP
+#   readme   file in boards/ that becomes the README of the project
+
+# Columns of every board: name, color, description
+status = [
+  ["Backlog", "GRAY", "Captured, not yet refined"],
+  ["Ready", "BLUE", "Refined, meets the Definition of Ready"],
+  ["In progress", "YELLOW", "Being worked on"],
+  ["In review", "PURPLE", "Pull request in review"],
+  ["Done", "GREEN", "Merged, meets the Definition of Done"],
+]
+
+# Order of the fields shown in tables and on cards
+visible = ["Title", "Assignees", "Status", "Priority", "Sprint", "Story Points", "Size", "Labels", "Linked pull requests"]
+
+[fields.Priority]
+type = "SINGLE_SELECT"
+options = [
+  ["P0", "RED", "Critical, drop everything else"],
+  ["P1", "ORANGE", "High"],
+  ["P2", "YELLOW", "Medium"],
+  ["P3", "GRAY", "Low"],
+]
+
+[fields.Size]
+type = "SINGLE_SELECT"
+options = [
+  ["XS", "GRAY", "Hours"],
+  ["S", "BLUE", "About a day"],
+  ["M", "GREEN", "Several days"],
+  ["L", "YELLOW", "About a week"],
+  ["XL", "RED", "Too large, split it"],
+]
+
+[fields."Story Points"]
+type = "NUMBER"
+
+# Iterations: length in weeks and how many to create in advance
+[fields.Sprint]
+type = "ITERATION"
+weeks = 2
+count = 6
+
+[boards.kanban]
+readme = "kanban.md"
+fields = ["Priority", "Size"]
+views = [
+  { name = "Backlog", layout = "TABLE", filter = "status:Backlog,Ready" },
+  { name = "Board", layout = "BOARD" },
+  { name = "My work", layout = "TABLE", filter = "assignee:@me -status:Done" },
+]
+
+[boards.scrum]
+readme = "scrum.md"
+fields = ["Priority", "Story Points", "Sprint"]
+views = [
+  { name = "Backlog", layout = "TABLE", filter = "no:sprint -status:Done" },
+  { name = "Sprint planning", layout = "TABLE", filter = "sprint:@next" },
+  { name = "Sprint board", layout = "BOARD", filter = "sprint:@current" },
+  { name = "Roadmap", layout = "ROADMAP" },
+  { name = "My work", layout = "TABLE", filter = "assignee:@me sprint:@current" },
+]

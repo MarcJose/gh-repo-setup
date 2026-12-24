@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Repository settings that gh-repo-setup applies and checks.
+#
+# To add one, add a [[setting]] block. No Python needed: setup, --dry-run and
+# --check all read this file. Field names are those of the GitHub API:
+# https://docs.github.com/en/rest/repos/repos#update-a-repository
+#
+#   name         text shown to the user
+#   set          fields and values for both flows
+#   github-flow  fields and values for GitHub flow only
+#   git-flow     fields and values for Git flow only
+#
+# Optional conditions:
+#   profile      only with this profile, e.g. "compliance"
+#   project      only with a GitHub Project (true) or without one (false)
+#   visibility   only for these, e.g. ["private", "internal"]
+#   owner        only for "Organization" or "User"
+#
+# Fields in one block are sent together. Blocks are applied from top to bottom.
+
+# Fields that are left alone unless a configuration file sets them.
+optional = ["has_issues", "has_discussions", "homepage", "is_template"]
+
+[[setting]]
+name = "Default branch"
+set = { default_branch = "main" }
+
+# Before "Merge commits": GitHub requires at least one enabled merge method.
+[[setting]]
+name = "Squash merging"
+set = { allow_squash_merge = true, squash_merge_commit_title = "PR_TITLE", squash_merge_commit_message = "PR_BODY" }
+
+# GitHub flow leaves the way to merge open. Git flow needs merge commits so that main and
+# develop share one history.
+[[setting]]
+name = "Merge commits"
+set = { allow_merge_commit = true, merge_commit_title = "PR_TITLE", merge_commit_message = "PR_BODY" }
+
+[[setting]]
+name = "Rebase merging"
+set = { allow_rebase_merge = false }
+
+[[setting]]
+name = "Auto-merge"
+set = { allow_auto_merge = false }
+
+[[setting]]
+name = "Suggest updating pull request branches"
+set = { allow_update_branch = true }
+
+# With Git flow this is only enabled if a ruleset protects develop from deletion;
+# otherwise merging develop into main would delete develop (see plan.py).
+[[setting]]
+name = "Delete branches after merge"
+set = { delete_branch_on_merge = true }
+
+[[setting]]
+name = "Wiki"
+set = { has_wiki = false }
+
+# A project shows up in the repository only with this tab.
+[[setting]]
+name = "Projects tab"
+project = true
+set = { has_projects = true }
+
+[[setting]]
+name = "Projects tab"
+project = false
+set = { has_projects = false }
+
+[[setting]]
+name = "Sign-off for web commits"
+set = { web_commit_signoff_required = true }
+
+[[setting]]
+name = "Pull requests from collaborators only"
+profile = "compliance"
+set = { pull_request_creation_policy = "collaborators_only" }
+
+[[setting]]
+name = "Forking"
+profile = "compliance"
+visibility = ["private", "internal"]
+owner = "Organization"
+set = { allow_forking = false }

@@ -1,0 +1,49 @@
+# Checks the title, the branch and the commits of every pull request, with
+# .github/scripts/pr-lint.sh. The job name "pr-lint" is a required status check in the
+# ruleset. The title becomes the commit when a pull request is squashed.
+name: pr-lint
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-lint:
+    name: pr-lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # The scripts come from the target branch, so that a pull request cannot loosen its own check.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Check PR title, branch name and commits
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          script=.base/.github/scripts/pr-lint.sh
+          if [[ ! -f $script ]]; then
+            echo "::notice::The target branch does not have the script yet, so the one of this pull request applies."
+            script=.github/scripts/pr-lint.sh
+          fi
+          bash "$script"
