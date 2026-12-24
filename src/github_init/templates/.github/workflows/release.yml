@@ -1,0 +1,51 @@
+# Publishes a GitHub release for every version tag, with the section of CHANGELOG.md as its text.
+# To attach files, build them into dist/.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write # the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # Accepts "## [1.2.0] - date" and "## [v1.2.0](link) - date".
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1 || index($0, "## [v" v "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > "${RUNNER_TEMP}/release-notes.md"
+          if [[ ! -s "${RUNNER_TEMP}/release-notes.md" ]]; then
+            echo "::error::CHANGELOG.md has no section '## [${version}]' – add it before tagging."
+            exit 1
+          fi
+
+      # Put what users download into dist/ here. GitHub adds the source by itself.
+      - name: Build
+        run: mkdir -p dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GH_HOST="${GITHUB_SERVER_URL#https://}" GH_REPO="${GITHUB_REPOSITORY}"
+          shopt -s nullglob
+          gh release create "${GITHUB_REF_NAME}" dist/* --verify-tag --title "${GITHUB_REF_NAME}" \
+            --notes-file "${RUNNER_TEMP}/release-notes.md"

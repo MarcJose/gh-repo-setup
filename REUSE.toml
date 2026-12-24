@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: CC0-1.0
+#
+# Copyright of files without a header.
+
+version = 1
+
+[[annotations]]
+path = ["*.md", "AUTHORS", "docs/**", "src/github_init/boards/**"]
+SPDX-FileCopyrightText = "2026 Marc Jose <marc@hahn-jose.de>"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [".gitignore", ".gitattributes", ".editorconfig", ".github/**", ".vale/styles/config/**", "src/github_init/templates/**"]
+SPDX-FileCopyrightText = "2026 Marc Jose <marc@hahn-jose.de>"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The Google developer documentation style for Vale, v0.7.2 of github.com/errata-ai/Google.
+[[annotations]]
+path = ".vale/styles/Google/**"
+SPDX-FileCopyrightText = "2018 - 2019 Joseph Kato"
+SPDX-License-Identifier = "MIT"
+
+# The Contributor Covenant, with the reporting address filled in.
+[[annotations]]
+path = ["CODE_OF_CONDUCT.md", "src/github_init/templates/CODE_OF_CONDUCT.md"]
+SPDX-FileCopyrightText = ["Organization for Ethical Source", "2026 Marc Jose <marc@hahn-jose.de>"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

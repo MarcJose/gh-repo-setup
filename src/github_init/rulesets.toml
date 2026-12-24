@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Rulesets that github-init creates and checks. To add one, add a [[ruleset]] block with rules
+# as in the API: https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset
+#
+#   refs      branches or tags; branches that the flow does not have are left out
+#   checks    with the required checks
+#   rules_when  rules that apply only if this option of the configuration is on
+#
+# The number of reviews comes from the configuration, and the required checks from the workflows
+# in templates.toml. A ruleset that exists keeps its exceptions, further rules and further checks,
+# and what is stricter there stays.
+
+[[ruleset]]
+name = "protect-main"
+target = "branch"
+refs = ["refs/heads/main", "refs/heads/develop"]
+checks = true
+rules_when = { required_signatures = "signed_commits" }
+
+[ruleset.rules.deletion]
+
+[ruleset.rules.non_fast_forward]
+
+[ruleset.rules.required_signatures]
+
+[ruleset.rules.pull_request]
+required_approving_review_count = 0
+dismiss_stale_reviews_on_push = true
+require_code_owner_review = false
+require_last_push_approval = false
+required_review_thread_resolution = true
+
+# With Git flow, squashing into main would create commits that develop does not have. With GitHub
+# flow, it keeps the commits as they were signed. Left out if the settings turn off merge commits.
+[[ruleset]]
+name = "main-merge-commits-only"
+target = "branch"
+refs = ["refs/heads/main"]
+
+[ruleset.rules.pull_request]
+required_approving_review_count = 0
+dismiss_stale_reviews_on_push = true
+require_code_owner_review = false
+require_last_push_approval = false
+required_review_thread_resolution = true
+allowed_merge_methods = ["merge"]
+
+[[ruleset]]
+name = "protect-release-tags"
+target = "tag"
+refs = ["refs/tags/v*"]
+
+[ruleset.rules.deletion]
+
+[ruleset.rules.non_fast_forward]
+
+[ruleset.rules.update]

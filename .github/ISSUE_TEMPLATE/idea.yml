@@ -1,0 +1,16 @@
+name: Idea
+description: Something github-init could do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The situation and what gets in your way, rather than a solution first.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How github-init could help
+      description: Your idea. For a repository setting, its name in the API of GitHub helps.

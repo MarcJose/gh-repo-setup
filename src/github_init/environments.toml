@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+
+# Environments for deployments, which workflows name with `environment:`.
+#
+#   tags, branches  the only ones that may deploy, as patterns
+#   when            only if this option of the configuration is on
+#
+# Who has to approve comes from `reviewers` in the configuration.
+
+[[environment]]
+name = "release"
+when = "releases"
+tags = ["v*"]
