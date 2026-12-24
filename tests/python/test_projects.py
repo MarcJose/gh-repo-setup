@@ -5,11 +5,11 @@
 import unittest
 from datetime import date
 
-from github_init.config import Config, ProjectConfig
-from github_init.errors import GithubInitError
-from github_init.github import ApiError
-from github_init.items import load_catalog
-from github_init.projects import Board, this_monday
+from gh_repo_setup.config import Config, ProjectConfig
+from gh_repo_setup.errors import RepoSetupError
+from gh_repo_setup.github import ApiError
+from gh_repo_setup.items import load_catalog
+from gh_repo_setup.projects import Board, this_monday
 
 REPO = {"node_id": "R1", "name": "demo"}
 
@@ -145,9 +145,9 @@ class ProjectTest(unittest.TestCase):
 
     def test_invalid_configuration(self):
         for options in ({"weeks": 0}, {"weeks": True}, {"start": "2027-01-04"}, {"title": 1}):
-            with self.subTest(options=options), self.assertRaises(GithubInitError):
+            with self.subTest(options=options), self.assertRaises(RepoSetupError):
                 ProjectConfig("scrum", **options)
-        with self.assertRaises(GithubInitError):
+        with self.assertRaises(RepoSetupError):
             plan(FakeProjects(), "unknown")
 
     def test_boards_use_known_fields(self):

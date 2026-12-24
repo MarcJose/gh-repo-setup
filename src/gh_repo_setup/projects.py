@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from importlib import resources
 
 from .config import Config, ProjectConfig
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .github import ApiError, GitHub
 from .items import Item, ManualStep, load_catalog
 
@@ -70,7 +70,7 @@ class Board:
         self.title = project.title or repo["name"]
         self.catalog = load_catalog("boards")
         if project.type not in self.catalog["boards"]:
-            raise GithubInitError(
+            raise RepoSetupError(
                 f"Unknown project type '{project.type}', expected one of: {', '.join(self.catalog['boards'])}.")
         self.board = self.catalog["boards"][project.type]
         self.created = self.newly_linked = False

@@ -73,7 +73,7 @@ def main():
         assert not git("status", "--porcelain", cwd=clone), "a changed file is not in the commit"
         changed = git("diff", "--name-only", "HEAD~", cwd=clone).split()
         assert sorted(changed) == [".github/ISSUE_TEMPLATE/bug.yml", "CHANGELOG.md", "docs/releases.md",
-                                   "src/github_init/__init__.py"], changed
+                                   "src/gh_repo_setup/__init__.py"], changed
         release(clone, "--check", "--tag", f"v{VERSION}")
         assert "does not name version" in release(clone, "--check", "--tag", "v1.2.3", fails=True)
 
@@ -87,7 +87,7 @@ def main():
         git("merge", "--quiet", "FETCH_HEAD", cwd=origin)
         release(clone, "--finish", VERSION)
         message = git("tag", "--list", "--format=%(contents)", f"v{VERSION}", cwd=clone)
-        assert message.startswith(f"github-init {VERSION}\n"), message
+        assert message.startswith(f"gh-repo-setup {VERSION}\n"), message
         assert release(clone, "--notes", VERSION).strip() in message
         assert not git("tag", cwd=origin), "the tool published the tag"
 

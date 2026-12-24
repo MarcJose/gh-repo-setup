@@ -1,4 +1,4 @@
-# Policy of .github/workflows/dependency-review.yml. github-init is under the MIT licence and has
+# Policy of .github/workflows/dependency-review.yml. gh-repo-setup is under the MIT licence and has
 # no dependencies. If one ever comes in, only a permissive licence passes.
 fail-on-severity: moderate
 fail-on-scopes:

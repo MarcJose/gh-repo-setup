@@ -1,6 +1,6 @@
 # Architecture
 
-github-init is one Python package that needs nothing but the standard library. What it sets up is
+gh-repo-setup is one Python package that needs nothing but the standard library. What it sets up is
 described in TOML files, and the code compares that with GitHub.
 
 ## The way through the program
@@ -18,7 +18,7 @@ described in TOML files, and the code compares that with GitHub.
 
 ## The files
 
-| File in `src/github_init/` | Holds |
+| File in `src/gh_repo_setup/` | Holds |
 |---|---|
 | `settings.toml` | the repository settings, for both flows |
 | `rulesets.toml` | the protection of branches and tags |
@@ -51,6 +51,6 @@ described in TOML files, and the code compares that with GitHub.
   whether a ruleset protects `develop`.
 - **The answer counts.** GitHub silently ignores fields it does not support. After each change, the
   answer is therefore compared with the desired values.
-- **The GitHub CLI does the login.** github-init never sees a token, and works with every host that
+- **The GitHub CLI does the login.** gh-repo-setup never sees a token, and works with every host that
   `gh` knows.
 - **No further packages.** The program is small, and each package would be one more to trust.

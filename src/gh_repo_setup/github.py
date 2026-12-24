@@ -7,10 +7,10 @@ import re
 import shutil
 import subprocess
 
-from .errors import GithubInitError
+from .errors import RepoSetupError
 
 
-class ApiError(GithubInitError):
+class ApiError(RepoSetupError):
     def __init__(self, message: str, status: int | None):
         super().__init__(message)
         self.status = status
@@ -21,7 +21,7 @@ class GitHub:
         self.host = host
         self.gh = shutil.which("gh")
         if self.gh is None:
-            raise GithubInitError("GitHub CLI (gh) not found, see https://cli.github.com")
+            raise RepoSetupError("GitHub CLI (gh) not found, see https://cli.github.com")
 
     def request(self, method: str, path: str, body: dict | None = None):
         command = [self.gh, "api", "--include", "--hostname", self.host, "-X", method, path]

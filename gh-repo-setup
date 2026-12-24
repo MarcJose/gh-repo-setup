@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
+# SPDX-License-Identifier: MIT
+# Starts the program as an extension of the GitHub CLI: gh repo-setup OWNER/REPO
+# On Windows, gh runs this file with the sh of Git.
+set -eu
+
+dir=$(cd "$(dirname "$0")" && pwd)
+# On Windows, python3 may be only a link to the Microsoft Store, so try each of them.
+for python in python3 python py; do
+    if "$python" -c 'import sys; sys.exit(sys.version_info < (3, 11))' > /dev/null 2>&1; then
+        # -P: files in the current directory must not take the place of the modules of Python.
+        PYTHONPATH="$dir/src" exec "$python" -P -m gh_repo_setup "$@"
+    fi
+done
+echo "gh repo-setup needs Python 3.11 or newer: https://www.python.org/downloads/" >&2
+exit 1

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Rulesets. An existing one only gets stricter, and keeps what it has beyond the catalog."""
 
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .github import ApiError
 from .items import Item, Target, load_catalog, show
 
@@ -59,7 +59,7 @@ def merge(wanted: dict, actual: dict | None) -> tuple[dict, list[str]]:
     else:
         changes = []
         if actual["target"] != wanted["target"]:
-            raise GithubInitError(f"The ruleset {wanted['name']} is not for a {wanted['target']}. Rename or skip it.")
+            raise RepoSetupError(f"The ruleset {wanted['name']} is not for a {wanted['target']}. Rename or skip it.")
         if actual["enforcement"] != "active":
             changes.append(f"enforcement: {actual['enforcement']} -> active")
 

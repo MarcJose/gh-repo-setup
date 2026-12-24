@@ -1,4 +1,4 @@
-github-init
+gh-repo-setup
 gh
 GitHub
 Kanban

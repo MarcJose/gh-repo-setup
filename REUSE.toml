@@ -6,12 +6,12 @@
 version = 1
 
 [[annotations]]
-path = ["*.md", "AUTHORS", "docs/**", "src/github_init/boards/**"]
+path = ["*.md", "AUTHORS", "docs/**", "src/gh_repo_setup/boards/**"]
 SPDX-FileCopyrightText = "2026 Marc Jose <marc@hahn-jose.de>"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-path = [".gitignore", ".gitattributes", ".editorconfig", ".github/**", ".vale/styles/config/**", "src/github_init/templates/**"]
+path = [".gitignore", ".gitattributes", ".editorconfig", ".github/**", ".vale/styles/config/**", "src/gh_repo_setup/templates/**"]
 SPDX-FileCopyrightText = "2026 Marc Jose <marc@hahn-jose.de>"
 SPDX-License-Identifier = "CC0-1.0"
 
@@ -23,6 +23,6 @@ SPDX-License-Identifier = "MIT"
 
 # The Contributor Covenant, with the reporting address filled in.
 [[annotations]]
-path = ["CODE_OF_CONDUCT.md", "src/github_init/templates/CODE_OF_CONDUCT.md"]
+path = ["CODE_OF_CONDUCT.md", "src/gh_repo_setup/templates/CODE_OF_CONDUCT.md"]
 SPDX-FileCopyrightText = ["Organization for Ethical Source", "2026 Marc Jose <marc@hahn-jose.de>"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"

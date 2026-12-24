@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
 # SPDX-License-Identifier: MIT
 
-# Labels that github-init adds if they are missing. Existing ones stay as they are.
+# Labels that gh-repo-setup adds if they are missing. Existing ones stay as they are.
 # The issue forms use the first two.
 
 [[label]]

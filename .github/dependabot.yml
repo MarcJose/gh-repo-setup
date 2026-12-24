@@ -6,7 +6,7 @@ updates:
     directories:
       - /
       # The templates pin their actions as well.
-      - /src/github_init/templates/.github/workflows
+      - /src/gh_repo_setup/templates/.github/workflows
     schedule:
       interval: weekly
     cooldown:

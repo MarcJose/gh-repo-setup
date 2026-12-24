@@ -6,7 +6,7 @@
     tools/security.py
 
 Secrets in the whole history (`gitleaks`, `trufflehog`), the workflows and those of the templates
-(`actionlint`, `zizmor`) and the shell scripts (`shellcheck`). github-init has no dependencies to
+(`actionlint`, `zizmor`) and the shell scripts (`shellcheck`). gh-repo-setup has no dependencies to
 check. A tool that is not installed is skipped and reported.
 """
 
@@ -49,16 +49,16 @@ def main():
 
     print("== Workflows", flush=True)
     if have("actionlint"):
-        workflows = sorted(str(path) for folder in ("", "src/github_init/templates/")
+        workflows = sorted(str(path) for folder in ("", "src/gh_repo_setup/templates/")
                            for path in Path(folder, ".github/workflows").glob("*.yml"))
         run("actionlint", *workflows)
     # Without a token `zizmor` leaves out the audits that ask GitHub.
     if have("zizmor"):
-        run("zizmor", "--offline", ".github", "src/github_init/templates/.github/workflows")
+        run("zizmor", "--offline", ".github", "src/gh_repo_setup/templates/.github/workflows")
 
     print("== Shell scripts", flush=True)
     if have("shellcheck"):
-        scripts = subprocess.run(["git", "ls-files", "-z", "*.sh", ".githooks/*"], check=True,
+        scripts = subprocess.run(["git", "ls-files", "-z", "*.sh", ".githooks/*", "gh-repo-setup"], check=True,
                                  capture_output=True, text=True).stdout.split("\0")
         # Without those deleted since the last commit.
         run("shellcheck", "-x", *[script for script in scripts if Path(script).is_file()])

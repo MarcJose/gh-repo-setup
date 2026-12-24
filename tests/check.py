@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # The other texts are templates or from others.
 PROSE = ["README.md", "CONTRIBUTING.md", "RELEASING.md", "SECURITY.md", "AGENTS.md", "docs/usage.md",
-         "docs/architecture.md", "docs/releases.md", "src/github_init", "tests/check.py", "tests/python",
+         "docs/architecture.md", "docs/releases.md", "src/gh_repo_setup", "tests/check.py", "tests/python",
          "tools"]
 
 

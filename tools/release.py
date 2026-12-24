@@ -8,7 +8,7 @@
     tools/release.py --check [--tag vX.Y.Z]  the version agrees everywhere (and with a tag)
     tools/release.py --notes VERSION         the changelog section of a release
 
-src/github_init/__init__.py holds the version, and the package takes it from there. This tool also
+src/gh_repo_setup/__init__.py holds the version, and the package takes it from there. This tool also
 writes it into the documents that name the files of the latest release, and the section of the
 release into CHANGELOG.md. Without VERSION, git-cliff picks the next one from the
 Conventional Commits since the last release; a version without a tag is kept.
@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "src" / "github_init" / "__init__.py"
+SOURCE = ROOT / "src" / "gh_repo_setup" / "__init__.py"
 CHANGELOG = ROOT / "CHANGELOG.md"
 # What users copy from, with the files or the version of the latest release.
 DOCUMENTS = {name: ROOT / name for name in ("docs/releases.md", ".github/ISSUE_TEMPLATE/bug.yml")}
@@ -40,8 +40,8 @@ FILES = (SOURCE, CHANGELOG, *DOCUMENTS.values())
 
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$")
 SOURCE_VERSION = re.compile(r'^__version__ = "([^"]+)"', re.MULTILINE)
-# As in the name of a file, such as github_init-1.2.0.tar.gz, or as the program tells it: github-init 1.2.0.
-NAMED = re.compile(r"\b(github[-_]init[- ])(\d+\.\d+\.\d+)\b")
+# As in the name of a file, such as gh_repo_setup-1.2.0.tar.gz, or as the program tells it: gh-repo-setup 1.2.0.
+NAMED = re.compile(r"\b(gh[-_]repo[-_]setup[- ])(\d+\.\d+\.\d+)\b")
 SECTION = re.compile(r"^## \[([^\]]+)\](?: - (\S+))?$", re.MULTILINE)
 
 
@@ -209,7 +209,7 @@ def finish(version):
     if problems:
         sys.exit(f"release: main is not at {version}:\n  " + "\n  ".join(problems))
     # Verbatim, or Git would take the headings of the notes for comments and drop them.
-    message = f"github-init {version}\n\n{notes(version)}"
+    message = f"gh-repo-setup {version}\n\n{notes(version)}"
     run("git", "tag", "--annotate", "--cleanup=verbatim", tag, "-m", message)
     print(f"Tagged {tag} on main. Publish it with:")
     print(f"    git push origin {tag}")

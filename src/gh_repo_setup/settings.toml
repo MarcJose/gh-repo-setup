@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
 # SPDX-License-Identifier: MIT
 
-# Repository settings that github-init applies and checks.
+# Repository settings that gh-repo-setup applies and checks.
 #
 # To add one, add a [[setting]] block. No Python needed: setup, --dry-run and
 # --check all read this file. Field names are those of the GitHub API:

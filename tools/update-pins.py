@@ -31,7 +31,7 @@ HUB = "https://hub.docker.com/v2/repositories"
 
 def fetch(url, headers=None, method="GET"):
     request = urllib.request.Request(
-        url, method=method, headers={"User-Agent": "github-init-update-pins", **(headers or {})}
+        url, method=method, headers={"User-Agent": "gh-repo-setup-update-pins", **(headers or {})}
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         return response.read(), response.headers

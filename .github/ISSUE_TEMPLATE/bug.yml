@@ -14,7 +14,7 @@ body:
     attributes:
       label: The command
       description: The whole command line, and your configuration file if you have one.
-      placeholder: github-init acme/demo --flow git-flow --dry-run
+      placeholder: gh repo-setup acme/demo --flow git-flow --dry-run
       render: sh
     validations:
       required: true
@@ -22,8 +22,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: What `github-init --version` says.
-      placeholder: github-init 0.1.0
+      description: What `gh repo-setup --version` says.
+      placeholder: gh-repo-setup 0.1.0
     validations:
       required: true
   - type: textarea

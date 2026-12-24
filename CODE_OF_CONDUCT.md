@@ -1,6 +1,6 @@
 # Contributor Covenant 3.0 Code of Conduct
 
-This Code of Conduct applies to github-init: its repository, issues, pull requests and
+This Code of Conduct applies to gh-repo-setup: its repository, issues, pull requests and
 reviews. The Community Moderators are the maintainers, at present Marc Jose.
 
 ## Our Pledge

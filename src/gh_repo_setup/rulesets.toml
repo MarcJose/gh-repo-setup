@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
 # SPDX-License-Identifier: MIT
 
-# Rulesets that github-init creates and checks. To add one, add a [[ruleset]] block with rules
+# Rulesets that gh-repo-setup creates and checks. To add one, add a [[ruleset]] block with rules
 # as in the API: https://docs.github.com/en/rest/repos/rules#create-a-repository-ruleset
 #
 #   refs      branches or tags; branches that the flow does not have are left out

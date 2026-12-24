@@ -13,13 +13,13 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from github_init import cli, config
-from github_init.config import Config, ProjectConfig, load_config
-from github_init.errors import GithubInitError
-from github_init.files import BRANCH, render, templates
-from github_init.github import ApiError, GitHub
-from github_init.items import load_catalog
-from github_init.plan import select_settings
+from gh_repo_setup import cli, config
+from gh_repo_setup.config import Config, ProjectConfig, load_config
+from gh_repo_setup.errors import RepoSetupError
+from gh_repo_setup.files import BRANCH, render, templates
+from gh_repo_setup.github import ApiError, GitHub
+from gh_repo_setup.items import load_catalog
+from gh_repo_setup.plan import select_settings
 
 
 class FakeGitHub(GitHub):
@@ -484,7 +484,7 @@ project = { type = "scrum", weeks = 1, count = 3, start = 2027-01-04 }
                      'repository = "a/b"\nretention_days = 0', 'repository = "a/b"\nsigned_commits = 1',
                      'repository = "a/b"\ncreate = "x"', 'repository = "a/b"\nreviewers = ["a/b/c"]',
                      'repository = "a/b"\n[teams]\nx = "owner"'):
-            with self.subTest(text=text), self.assertRaises(GithubInitError):
+            with self.subTest(text=text), self.assertRaises(RepoSetupError):
                 self.load(text)
 
     def test_project(self):
@@ -492,7 +492,7 @@ project = { type = "scrum", weeks = 1, count = 3, start = 2027-01-04 }
         config = self.load('repository = "a/b"\n[project]\ntype = "scrum"\nweeks = 3', project="kanban")
         self.assertEqual((config.project.type, config.project.weeks), ("kanban", 3))
         for text in ("project = 1", "[project]\nweeks = 1", '[project]\ntype = "scrum"\ntypo = 1'):
-            with self.subTest(text=text), self.assertRaises(GithubInitError):
+            with self.subTest(text=text), self.assertRaises(RepoSetupError):
                 self.load('repository = "a/b"\n' + text)
 
     def test_own_settings(self):
@@ -509,7 +509,7 @@ project = { type = "scrum", weeks = 1, count = 3, start = 2027-01-04 }
         policy = "pull_request_creation_policy"  # only in the other profile
         self.assertNotIn(policy, fields())
         self.assertEqual(fields(**{policy: "all"})[policy], "all")
-        with self.assertRaises(GithubInitError):
+        with self.assertRaises(RepoSetupError):
             fields(visibility="public")
 
 

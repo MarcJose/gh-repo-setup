@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Topics, labels, teams and environments. What exists beyond the configuration stays."""
 
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .items import Item, Target, load_catalog
 
 
@@ -35,14 +35,14 @@ def plan_teams(target: Target) -> list[Item]:
     if not teams:
         return []
     if not target.in_organization:
-        raise GithubInitError("Teams exist in organizations only, but the repository belongs to a user.")
+        raise RepoSetupError("Teams exist in organizations only, but the repository belongs to a user.")
     owner = target.repo["owner"]["login"]
     present = {team["slug"]: team["permission"] for team in target.github.list(f"{target.path}/teams")}
     items = []
     for slug, permission in teams.items():
         address = f"orgs/{owner}/teams/{slug}"
         if slug not in present and target.github.get(address) is None:
-            raise GithubInitError(f"The organization {owner} has no team '{slug}', or you cannot see it.")
+            raise RepoSetupError(f"The organization {owner} has no team '{slug}', or you cannot see it.")
         differs = present.get(slug) != permission
 
         def apply(address=address, permission=permission):
@@ -63,7 +63,7 @@ def find_reviewers(target: Target) -> list[dict]:
         organization, _, team = name.rpartition("/")
         found = target.github.get(f"orgs/{organization}/teams/{team}" if organization else f"users/{name}")
         if found is None:
-            raise GithubInitError(f"The reviewer '{name}' does not exist, or you cannot see it.")
+            raise RepoSetupError(f"The reviewer '{name}' does not exist, or you cannot see it.")
         reviewers.append({"type": "Team" if organization else "User", "id": found["id"]})
     return reviewers
 

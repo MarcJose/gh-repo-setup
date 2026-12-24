@@ -1,24 +1,24 @@
-# Using github-init
+# Using gh-repo-setup
 
-`github-init --help` lists every option. This page shows how they work together.
+`gh repo-setup --help` lists every option. This page shows how they work together.
 
 ## Examples
 
 ```sh
 # What would change for GitHub flow
-github-init acme/demo --dry-run
+gh repo-setup acme/demo --dry-run
 
 # Set up Git flow
-github-init acme/demo --flow git-flow
+gh repo-setup acme/demo --flow git-flow
 
 # Check it later with the same options
-github-init acme/demo --flow git-flow --check
+gh repo-setup acme/demo --flow git-flow --check
 
 # Create a public repository with everything in it
-github-init acme/demo --create public --license MIT --description 'Shows how it works'
+gh repo-setup acme/demo --create public --license MIT --description 'Shows how it works'
 
 # With a Scrum board
-github-init acme/demo --project scrum
+gh repo-setup acme/demo --project scrum
 ```
 
 You need admin rights on the repository. If it exists, it has to have a branch `main`. If it does
@@ -40,7 +40,7 @@ not, `--create` creates it.
 `--skip` leaves out an area, one of the files, or a line of the output by its name:
 
 ```sh
-github-init acme/demo --skip labels --skip AGENTS.md --skip 'Ruleset protect-main'
+gh repo-setup acme/demo --skip labels --skip AGENTS.md --skip 'Ruleset protect-main'
 ```
 
 By default, the wiki is off, and the Projects tab as well, unless you create a project. Commits in the
@@ -67,17 +67,17 @@ reviewers are only added.
 
 ### Files
 
-A new repository gets the files right away. In another one, github-init opens a pull request from the
-branch `chore/github-init`. It leaves out what the repository has already, under the same or a similar
+A new repository gets the files right away. In another one, gh-repo-setup opens a pull request from the
+branch `chore/gh-repo-setup`. It leaves out what the repository has already, under the same or a similar
 name, such as `docs/contributing.rst` or `renovate.json`.
 
-The checks of the workflows become required once the workflows are in the repository. Run github-init
+The checks of the workflows become required once the workflows are in the repository. Run gh-repo-setup
 again after merging the pull request. Requiring them earlier would block every other pull request.
 
 If GitHub refuses the workflows, the login lacks the right for them: `gh auth refresh -s workflow`.
 
 Files that are there stay as they are, with one exception: after a change of the flow, the pull
-request also updates those that came from github-init and that nobody changed. For the others, the
+request also updates those that came from gh-repo-setup and that nobody changed. For the others, the
 end of the output names the lines to adapt.
 
 ### What GitHub does not offer everywhere
@@ -202,7 +202,7 @@ collaborators only, and turns off forks of private repositories in organizations
 
 ## Configuration file
 
-github-init reads `github-init.toml` in the current directory if there is one. An option on the
+gh-repo-setup reads `gh-repo-setup.toml` in the current directory if there is one. An option on the
 command line replaces the entry in the file. Only `--set` and `--team` are added to those of the file.
 
 ```toml
@@ -242,7 +242,7 @@ count = 10          # iterations to create in advance
 start = 2027-01-04  # the Monday of this week by default
 ```
 
-A mistake in the file, such as an unknown name, stops github-init before it changes anything.
+A mistake in the file, such as an unknown name, stops gh-repo-setup before it changes anything.
 
 ## Projects
 

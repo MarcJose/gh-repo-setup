@@ -1,16 +1,16 @@
-# github-init
+# gh-repo-setup
 
-[![CI](https://github.com/MarcJose/github-init/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/MarcJose/github-init/actions/workflows/ci.yml?query=branch%3Amain)
-[![Security](https://github.com/MarcJose/github-init/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MarcJose/github-init/actions/workflows/security.yml?query=branch%3Amain)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MarcJose/github-init/badge)](https://scorecard.dev/viewer/?uri=github.com/MarcJose/github-init)
-[![License: MIT](https://img.shields.io/github/license/MarcJose/github-init)](LICENSE)
+[![CI](https://github.com/MarcJose/gh-repo-setup/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/MarcJose/gh-repo-setup/actions/workflows/ci.yml?query=branch%3Amain)
+[![Security](https://github.com/MarcJose/gh-repo-setup/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MarcJose/gh-repo-setup/actions/workflows/security.yml?query=branch%3Amain)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MarcJose/gh-repo-setup/badge)](https://scorecard.dev/viewer/?uri=github.com/MarcJose/gh-repo-setup)
+[![License: MIT](https://img.shields.io/github/license/MarcJose/gh-repo-setup)](LICENSE)
 
-github-init sets up GitHub repositories for GitHub flow or Git flow, and checks whether they still
-are as they should be. It is a Python program without further packages and talks to GitHub through
-the [GitHub CLI](https://cli.github.com).
+gh-repo-setup sets up GitHub repositories for GitHub flow or Git flow, and checks whether they still
+are as they should be. It is an extension of the [GitHub CLI](https://cli.github.com), written in
+Python without further packages.
 
 ```console
-$ github-init acme/demo --flow git-flow --dry-run
+$ gh repo-setup acme/demo --flow git-flow --dry-run
 github.com/acme/demo (git-flow, profile default)
 
 ok       Branch main
@@ -41,18 +41,21 @@ The output here is shortened.
 
 ## Install
 
-github-init needs Python 3.11 or newer and the GitHub CLI. From a copy of this repository:
+gh-repo-setup needs the GitHub CLI and Python 3.11 or newer:
 
 ```sh
-pipx install .
 gh auth login --scopes repo,read:org,workflow,project
+gh extension install MarcJose/gh-repo-setup
 ```
+
+`gh extension upgrade repo-setup` gets the newest version, and `--pin v0.1.0` at the installation
+stays at one. On Windows, the GitHub CLI also needs [Git](https://git-scm.com) for it.
 
 Look at the result first, then apply it:
 
 ```sh
-github-init acme/demo --flow github-flow --dry-run
-github-init acme/demo --flow github-flow
+gh repo-setup acme/demo --flow github-flow --dry-run
+gh repo-setup acme/demo --flow github-flow
 ```
 
 With `--create public` or `--create private`, it creates the repository as well.
@@ -61,7 +64,7 @@ With `--create public` or `--create private`, it creates the repository as well.
 
 ## Add a setting
 
-This block in [src/github_init/settings.toml](src/github_init/settings.toml) is all it takes. The
+This block in [src/gh_repo_setup/settings.toml](src/gh_repo_setup/settings.toml) is all it takes. The
 setup, `--dry-run` and `--check` read the same entry:
 
 ```toml
@@ -84,4 +87,4 @@ set = { allow_rebase_merge = false }
 
 MIT, see [LICENSE](LICENSE). The copyright of each file is in its header or in `REUSE.toml`.
 
-github-init is an independent project and not affiliated with GitHub.
+gh-repo-setup is an independent project and not affiliated with GitHub.

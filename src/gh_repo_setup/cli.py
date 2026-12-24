@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .config import FLOWS, PERMISSIONS, PROFILES, VISIBILITIES, load_config
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .github import ApiError, GitHub
 from .items import Item, ManualStep
 from .plan import AREAS, make_plan
@@ -35,13 +35,13 @@ def day(text: str) -> date:
 def build_parser() -> argparse.ArgumentParser:
     """The names of the options, their `dest`, are those of the configuration file."""
     parser = argparse.ArgumentParser(
-        prog="github-init", allow_abbrev=False,
+        prog="gh repo-setup", allow_abbrev=False,
         description="Set up a GitHub repository for GitHub flow or Git flow, or check it.",
         epilog="Exit codes: 0 done, 1 error, 2 some settings failed, 3 --check found deviations.",
     )
-    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("--version", action="version", version=f"gh-repo-setup {__version__}")
     parser.add_argument("repository", nargs="?", metavar="OWNER/REPO")
-    parser.add_argument("--config", type=Path, metavar="FILE", help="default: ./github-init.toml, if it exists")
+    parser.add_argument("--config", type=Path, metavar="FILE", help="default: ./gh-repo-setup.toml, if it exists")
     parser.add_argument("--host", help="GitHub host (default: github.com)")
     parser.add_argument("--flow", choices=FLOWS, help="default: github-flow")
     parser.add_argument("--profile", choices=PROFILES, help="default: default")
@@ -144,6 +144,6 @@ def main(argv: list[str] | None = None) -> int:
         code = run(plan.items, args.check, args.dry_run)
         report_manual_steps(plan.manual_steps(args.check or args.dry_run))
         return code
-    except GithubInitError as error:
+    except RepoSetupError as error:
         print(f"Error: {error}", file=sys.stderr)
         return ERROR

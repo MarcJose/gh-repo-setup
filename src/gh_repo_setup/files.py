@@ -10,11 +10,11 @@ from importlib import resources
 from pathlib import PurePosixPath
 
 from .config import FLOWS
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .github import ApiError
 from .items import Item, ManualStep, Target, load_catalog
 
-BRANCH = "chore/github-init"
+BRANCH = "chore/gh-repo-setup"
 TITLE = "chore: add the files of the repository setup"
 FOLDERS = ("", ".github", "docs")  # where GitHub looks for documents
 COMMIT = """mutation($input: CreateCommitOnBranchInput!) {
@@ -95,7 +95,7 @@ class Files:
             tree = self.target.github.get(f"{self.target.path}/git/trees/{branch}?recursive=1", missing=(404, 409))
             if tree:
                 if tree.get("truncated"):
-                    raise GithubInitError("The repository has too many files to list. Leave this out: --skip files")
+                    raise RepoSetupError("The repository has too many files to list. Leave this out: --skip files")
                 return {entry["path"] for entry in tree["tree"]}
         return set()
 
@@ -195,7 +195,7 @@ class Files:
         target = self.target
         found = target.github.get(f"licenses/{target.config.license.lower()}")
         if found is None:
-            raise GithubInitError(f"GitHub does not know the license '{target.config.license}'.")
+            raise RepoSetupError(f"GitHub does not know the license '{target.config.license}'.")
         owner = target.config.repository.split("/")[0]
         holder = (target.github.get(f"users/{owner}") or {}).get("name") or owner
         return found["body"].replace("[year]", str(date.today().year)).replace("[fullname]", holder)
@@ -253,7 +253,7 @@ class Files:
             steps.append(ManualStep("Merge the pull request with the files", self.url, (
                 "Fill in the places marked with TODO.",
                 "Merge it.",
-                "Run github-init again, so that the checks of the new workflows become required.",
+                "Run gh-repo-setup again, so that the checks of the new workflows become required.",
             )))
         config = self.target.config
         for path, (remove, add) in self.stale.items():

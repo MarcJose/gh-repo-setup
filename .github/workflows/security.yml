@@ -68,9 +68,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: actionlint .github/workflows/*.yml src/github_init/templates/.github/workflows/*.yml
+      - run: actionlint .github/workflows/*.yml src/gh_repo_setup/templates/.github/workflows/*.yml
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - run: git ls-files -z '*.sh' '.githooks/*' | xargs -0 shellcheck -x
+      - run: git ls-files -z '*.sh' '.githooks/*' gh-repo-setup | xargs -0 shellcheck -x
 
   # Openings for attacks on the CI in the workflows.
   zizmor:
@@ -85,6 +85,6 @@ jobs:
         with:
           persist-credentials: false
       # With a token, zizmor also checks that pinned commits belong to their actions.
-      - run: zizmor --format github .github src/github_init/templates/.github/workflows
+      - run: zizmor --format github .github src/gh_repo_setup/templates/.github/workflows
         env:
           GH_TOKEN: ${{ github.token }}

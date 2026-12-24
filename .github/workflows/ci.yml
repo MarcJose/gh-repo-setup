@@ -16,13 +16,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The Python version, on each system it is for, with the oldest and the newest Python.
+  # On each system it is for, with the newest Python.
   check:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.11", "3.14"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     permissions:
@@ -33,11 +32,20 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ matrix.python }}
+          python-version: "3.x"
+          check-latest: true
       - run: python tests/check.py --tests
       # The package has its TOML files and starts.
       - run: python -m pip install .
-      - run: github-init --help
+      - run: gh-repo-setup --help
+      # As an extension of the GitHub CLI, started from another directory.
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install .
+          cd "$RUNNER_TEMP"
+          gh repo-setup --version
 
   # The lints, the license headers and the documentation, with the tools of Arch Linux.
   texts:

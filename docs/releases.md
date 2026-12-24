@@ -1,23 +1,26 @@
 # Releases
 
-This page describes what a [release](https://github.com/MarcJose/github-init/releases) of github-init
+This page describes what a [release](https://github.com/MarcJose/gh-repo-setup/releases) of gh-repo-setup
 contains, with version 0.1.0 as the example. Versions follow
 [Semantic Versioning](https://semver.org). How a release is made is in
 [RELEASING.md](../RELEASING.md).
 
 | File | What it is |
 |---|---|
-| `github_init-X.Y.Z-py3-none-any.whl` | the program, for every system with Python |
-| `github_init-X.Y.Z.tar.gz` | its source |
+| `gh_repo_setup-X.Y.Z-py3-none-any.whl` | the program, for every system with Python |
+| `gh_repo_setup-X.Y.Z.tar.gz` | its source |
 | `SHA256SUMS`, `SHA512SUMS` | checksums of these files |
 | `*.sigstore.json` | the Sigstore signatures of the checksums |
-| `github_init-X.Y.Z.intoto.jsonl` | the build provenance |
+| `gh_repo_setup-X.Y.Z.intoto.jsonl` | the build provenance |
 
 ## Installing a download
 
 ```sh
-pipx install ./github_init-0.1.0-py3-none-any.whl
+pipx install ./gh_repo_setup-0.1.0-py3-none-any.whl
 ```
+
+The program is then called `gh-repo-setup`. As an extension of the GitHub CLI, it needs no download:
+`gh extension install MarcJose/gh-repo-setup --pin v0.1.0`.
 
 ## Checking a download
 
@@ -27,7 +30,7 @@ them. With [cosign](https://docs.sigstore.dev/cosign/), check the signature, the
 ```sh
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-    --certificate-identity-regexp '^https://github.com/MarcJose/github-init/\.github/workflows/release\.yml@refs/tags/v'
+    --certificate-identity-regexp '^https://github.com/MarcJose/gh-repo-setup/\.github/workflows/release\.yml@refs/tags/v'
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
@@ -35,8 +38,8 @@ The GitHub CLI checks where and from which commit a file was built. With `--bund
 provenance from the release instead of asking GitHub for it:
 
 ```sh
-gh attestation verify github_init-0.1.0.tar.gz --repo MarcJose/github-init \
-    --bundle github_init-0.1.0.intoto.jsonl
+gh attestation verify gh_repo_setup-0.1.0.tar.gz --repo MarcJose/gh-repo-setup \
+    --bundle gh_repo_setup-0.1.0.intoto.jsonl
 ```
 
 ## Rebuilding the files

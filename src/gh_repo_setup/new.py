@@ -5,7 +5,7 @@
 import time
 
 from .config import Config
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .github import ApiError, GitHub
 
 
@@ -17,14 +17,14 @@ class NewRepository(GitHub):
         login = config.repository.split("/")[0]
         self.owner = github.get(f"users/{login}")
         if self.owner is None:
-            raise GithubInitError(f"There is no user or organization '{login}' on {config.host}.")
+            raise RepoSetupError(f"There is no user or organization '{login}' on {config.host}.")
         self.organization = self.owner["type"] == "Organization"
         if self.organization:
             account = github.get(f"orgs/{login}") or {}
         else:
             account = github.request("GET", "user")
             if account["login"].lower() != login.lower():
-                raise GithubInitError(f"Only {login} can create this repository, but you are {account['login']}.")
+                raise RepoSetupError(f"Only {login} can create this repository, but you are {account['login']}.")
         free = account.get("plan", {}).get("name") == "free"
         self.no_rulesets = free and config.create != "public"
         self.repo = {
@@ -75,4 +75,4 @@ def create(github: GitHub, preview: NewRepository, config: Config) -> dict:
                 repo["default_branch"] = "main"
             return repo
         time.sleep(1)
-    raise GithubInitError(f"{config.repository} was created, but is not ready yet. Run github-init again later.")
+    raise RepoSetupError(f"{config.repository} was created, but is not ready yet. Run gh-repo-setup again later.")

@@ -1,5 +1,5 @@
 name: Idea
-description: Something github-init could do, or do better.
+description: Something gh-repo-setup could do, or do better.
 labels: [enhancement]
 body:
   - type: textarea
@@ -12,5 +12,5 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: How github-init could help
+      label: How gh-repo-setup could help
       description: Your idea. For a repository setting, its name in the API of GitHub helps.

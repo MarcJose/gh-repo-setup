@@ -1,4 +1,4 @@
-# Contributing to github-init
+# Contributing to gh-repo-setup
 
 Thank you for helping. Bug reports, ideas and code are all welcome. Everyone taking part follows
 the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through
@@ -6,16 +6,16 @@ the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through
 
 ## Issues
 
-Bugs and ideas go into the [issues](https://github.com/MarcJose/github-init/issues/new/choose), each
+Bugs and ideas go into the [issues](https://github.com/MarcJose/gh-repo-setup/issues/new/choose), each
 with its form. For a larger change, open an Idea first, so that you can agree on the way before you
 spend time on it.
 
 ## Setting up
 
-github-init needs Python 3.11 or newer, and no build. This runs it from the source:
+gh-repo-setup needs Python 3.11 or newer, and no build. This runs it from the source:
 
 ```sh
-PYTHONPATH=src python3 -m github_init acme/demo --dry-run
+./gh-repo-setup acme/demo --dry-run
 ```
 
 The tests need nothing more. The other checks need some tools, on Arch Linux:
@@ -33,8 +33,8 @@ git config core.hooksPath .githooks
 
 ## Adding a setting
 
-A repository setting is a `[[setting]]` block in `src/github_init/settings.toml`, and a board a block
-in `src/github_init/boards.toml`. The top of each file explains the entries. The names of the fields
+A repository setting is a `[[setting]]` block in `src/gh_repo_setup/settings.toml`, and a board a block
+in `src/gh_repo_setup/boards.toml`. The top of each file explains the entries. The names of the fields
 are in the [documentation of GitHub](https://docs.github.com/en/rest/repos/repos#update-a-repository).
 The setup and the check use the entry without more code, and the tests cover it. In the same way, add
 
@@ -52,12 +52,12 @@ Try it with `--dry-run` on a repository of your own.
 
 - **Tests.** New behavior gets a test. Tests use no network: a repository in memory stands in for
   GitHub.
-- **Options.** A new or changed option goes into `src/github_init/config.py`, `src/github_init/cli.py`
+- **Options.** A new or changed option goes into `src/gh_repo_setup/config.py`, `src/gh_repo_setup/cli.py`
   and `docs/usage.md`. A test checks that every entry of the configuration file has an option.
 - **Code.** Code, comments and commit messages are in English. Comments say why, not what. Vale
   checks the English against the Google developer documentation style, with the exceptions in
   `.vale.ini`. Words of the project that it does not know go into
-  `.vale/styles/config/vocabularies/GithubInit/accept.txt`.
+  `.vale/styles/config/vocabularies/GhRepoSetup/accept.txt`.
 - **Layout.** [docs/architecture.md](docs/architecture.md) describes the files and how they work
   together.
 - **License headers.** Every file names its copyright and license, in its first lines or in
@@ -107,5 +107,5 @@ Describe a change that users notice in `CHANGELOG.md`, in the section of the nex
 
 ## License
 
-github-init is under the [MIT license](LICENSE). By contributing, you agree to publish your
+gh-repo-setup is under the [MIT license](LICENSE). By contributing, you agree to publish your
 contribution under it.

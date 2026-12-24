@@ -1,4 +1,4 @@
-# Releasing github-init
+# Releasing gh-repo-setup
 
 This guide is for the maintainers. What a release contains, and how to check it, is in
 [docs/releases.md](docs/releases.md). The commands here release version 1.2.0, as an example.
@@ -25,12 +25,12 @@ tools/release.py            # or tools/release.py 1.2.0 to choose the version
 It takes the next version from the commits since the last release (`git-cliff`) and commits on the
 new branch `release/1.2.0`:
 
-- the version in `src/github_init/__init__.py`
+- the version in `src/gh_repo_setup/__init__.py`
 - the version in the commands of `docs/releases.md` and in the example of the issue form, which a
   pre-release leaves at the latest release
 - a section in `CHANGELOG.md`, made from the commits, or the date of a section that you wrote before
 
-The section becomes the text of the release. Rewrite it for the people who use github-init, and amend
+The section becomes the text of the release. Rewrite it for the people who use gh-repo-setup, and amend
 the commit. `tools/release.py --check` tells whether all the files agree, and `tests/check.py` runs
 it.
 

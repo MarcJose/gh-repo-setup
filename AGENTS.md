@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-github-init sets up and checks GitHub repositories. This page has only what the documents do not say,
+gh-repo-setup sets up and checks GitHub repositories. This page has only what the documents do not say,
 or what is easy to miss.
 
 ## Read first
@@ -30,11 +30,11 @@ or what is easy to miss.
 
 - Merging, tags, releases and publishing.
 - Pushing to `main`, force-pushing, and skipping the Git hooks.
-- Running github-init on a real repository without `--check` or `--dry-run`.
+- Running gh-repo-setup on a real repository without `--check` or `--dry-run`.
 
 ## Easy to miss
 
-- `src/github_init/templates/` holds the files for other repositories. The files of this repository,
+- `src/gh_repo_setup/templates/` holds the files for other repositories. The files of this repository,
   such as `.github/scripts/pr-lint.sh`, are similar, but not the same.
 - With Git flow, never delete branches after a merge without a ruleset that protects `develop`.
 - The output has ASCII characters only, as the console of Windows may not show others.

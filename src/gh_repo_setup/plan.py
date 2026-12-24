@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 
 from .access import plan_environments, plan_labels, plan_teams, plan_topics
 from .config import Config
-from .errors import GithubInitError
+from .errors import RepoSetupError
 from .features import manual_features, plan_features
 from .files import Files, templates
 from .github import ApiError, GitHub
@@ -46,7 +46,7 @@ def select_settings(catalog: dict, config: Config, visibility: str, owner: str) 
 
     unknown = config.settings.keys() - known
     if unknown:
-        raise GithubInitError(f"Unknown settings: {', '.join(sorted(unknown))}")
+        raise RepoSetupError(f"Unknown settings: {', '.join(sorted(unknown))}")
     selected += [(name, {name: config.settings[name]}) for name in catalog["optional"] if name in config.settings]
     return selected
 
@@ -66,7 +66,7 @@ def plan_branches(target: Target) -> list[Item]:
 
     base, *others = target.config.branches
     if sha(base) is None:
-        raise GithubInitError(f"{target.config.repository} has no branch '{base}'. Create it first.")
+        raise RepoSetupError(f"{target.config.repository} has no branch '{base}'. Create it first.")
     items = [Item(f"Branch {base}")]
     for branch in others:
         def apply(branch=branch):
@@ -111,7 +111,7 @@ def check_skipped(config: Config) -> None:
         names.update(f"{kind.capitalize()} {entry['name']}" for entry in load_catalog(f"{kind}s")[kind])
     unknown = set(config.skip) - names
     if unknown:
-        raise GithubInitError(f"Nothing to skip with the name: {', '.join(sorted(unknown))}")
+        raise RepoSetupError(f"Nothing to skip with the name: {', '.join(sorted(unknown))}")
 
 
 def plan_target(target: Target) -> Plan:
@@ -152,10 +152,10 @@ def make_plan(github: GitHub, config: Config, write: bool = False) -> Plan:
     repo = github.get(f"repos/{config.repository}")
     if repo is not None:
         if not repo.get("permissions", {}).get("admin"):
-            raise GithubInitError(f"Admin rights on {config.repository} are needed to read and change its settings.")
+            raise RepoSetupError(f"Admin rights on {config.repository} are needed to read and change its settings.")
         return plan_target(Target(github, config, repo))
     if config.create is None:
-        raise GithubInitError(f"Repository {config.repository} not found on {config.host}. "
+        raise RepoSetupError(f"Repository {config.repository} not found on {config.host}. "
                               "To create it: --create private")
     # Planning first finds mistakes in the configuration before anything exists.
     new = NewRepository(github, config)

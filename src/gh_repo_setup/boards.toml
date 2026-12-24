@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Marc Jose <marc@hahn-jose.de>
 # SPDX-License-Identifier: MIT
 
-# GitHub Projects that github-init can create: one [boards.NAME] per board type.
+# GitHub Projects that gh-repo-setup can create: one [boards.NAME] per board type.
 #
 # To add a board type, add a [boards.NAME] block. It lists fields defined below and
 # its views. The first view replaces the "View 1" that GitHub creates.

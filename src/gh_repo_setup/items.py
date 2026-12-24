@@ -18,7 +18,7 @@ class Item:
     name: str
     detail: str = ""
     apply: Callable[[], None] | None = None
-    # For something that github-init cannot change now; `detail` says why.
+    # For something that gh-repo-setup cannot change now; `detail` says why.
     blocked: bool = False
 
 
@@ -33,7 +33,7 @@ class ManualStep:
 
 @dataclass(frozen=True)
 class Target:
-    """The repository to set up. `created` if github-init has just created it."""
+    """The repository to set up. `created` if gh-repo-setup has just created it."""
 
     github: GitHub
     config: Config
